@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+// Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 //! M462 Equalizer (1974|7) signal path, free of any plugin framework (the Audio Tap uses this alone).
 //!
 //! Three sweepable bands, ±15 dB: LF 25 … 400 Hz (shelf, or bell with its shape button in), MF bell
