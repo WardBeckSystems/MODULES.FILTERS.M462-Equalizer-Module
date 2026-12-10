@@ -105,4 +105,4 @@ checked against the panel's range. Switching the insert off bypasses it. It has 
 - **Clicks while sweeping.** Parameters are not smoothed; sweep with the material stopped, or automate slowly.
 - **More than two channels.** The plugin offers stereo and mono only; on a surround bus use one instance per pair, or the Tap insert.
 
-Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Usage and permissions: 1@like.audio
+Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: 1@like.audio
