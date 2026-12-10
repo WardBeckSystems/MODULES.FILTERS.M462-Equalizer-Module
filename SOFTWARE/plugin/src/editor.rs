@@ -48,7 +48,7 @@ fn draw(ui: &mut egui::Ui, f: &Face, s: &ParamSetter, p: &Params462) {
     f.push(ui, s, &p.lf_bell, 143.0, 45.0, Size::Small, Button::White);
     f.knob(ui, s, &p.lf_gain, 143.0, 112.0, Size::Large, Cap::Green, &GAIN, 11);
     f.text(ui.painter(), 200.0, 135.0, "LF", 13.0, ink::LABEL);
-    f.knob(ui, s, &p.lf_hz, 238.0, 45.0, Size::Small, Cap::Green, &[(0.0, "25"), (0.25, "40"), (0.6, "140"), (0.8, "200"), (1.0, "400")], 6);
+    f.knob(ui, s, &p.lf_hz, 238.0, 45.0, Size::Small, Cap::Green, &[(p.lf_hz.preview_normalized(25.0), "25"), (p.lf_hz.preview_normalized(40.0), "40"), (p.lf_hz.preview_normalized(140.0), "140"), (p.lf_hz.preview_normalized(200.0), "200"), (p.lf_hz.preview_normalized(400.0), "400")], 6);
 
     f.text(ui.painter(), 315.0, 19.0, "H", 11.0, ink::SUB);
     f.text(ui.painter(), 315.0, 72.0, "L", 11.0, ink::SUB);
@@ -56,11 +56,11 @@ fn draw(ui: &mut egui::Ui, f: &Face, s: &ParamSetter, p: &Params462) {
     f.push(ui, s, &p.mf_q_high, 332.0, 45.0, Size::Small, Button::White);
     f.knob(ui, s, &p.mf_gain, 332.0, 112.0, Size::Large, Cap::Yellow, &GAIN, 11);
     f.text(ui.painter(), 388.0, 135.0, "MF", 13.0, ink::LABEL);
-    f.knob(ui, s, &p.mf_hz, 424.0, 45.0, Size::Small, Cap::Yellow, &[(0.0, ".4"), (0.35, "1.2"), (0.7, "3"), (1.0, "5.4")], 8);
+    f.knob(ui, s, &p.mf_hz, 424.0, 45.0, Size::Small, Cap::Yellow, &[(p.mf_hz.preview_normalized(400.0), ".4"), (p.mf_hz.preview_normalized(1200.0), "1.2"), (p.mf_hz.preview_normalized(3000.0), "3"), (p.mf_hz.preview_normalized(5400.0), "5.4")], 8);
 
     f.text(ui.painter(), 542.0, 45.0, "BELL", 8.5, ink::SUB);
     f.push(ui, s, &p.hf_bell, 520.0, 45.0, Size::Small, Button::White);
     f.knob(ui, s, &p.hf_gain, 520.0, 112.0, Size::Large, Cap::Red, &GAIN, 11);
     f.text(ui.painter(), 580.0, 135.0, "HF", 13.0, ink::LABEL);
-    f.knob(ui, s, &p.hf_hz, 616.0, 45.0, Size::Small, Cap::Red, &[(0.0, "1.6"), (0.3, "4"), (0.6, "10"), (1.0, "24")], 8);
+    f.knob(ui, s, &p.hf_hz, 616.0, 45.0, Size::Small, Cap::Red, &[(p.hf_hz.preview_normalized(1600.0), "1.6"), (p.hf_hz.preview_normalized(4000.0), "4"), (p.hf_hz.preview_normalized(10000.0), "10"), (p.hf_hz.preview_normalized(24000.0), "24")], 8);
 }
