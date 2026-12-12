@@ -1,66 +1,69 @@
 // Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
-//! The M462 front panel, laid out as the EQ module on the rack drawing (Ward-Beck-Plugin-Core/art,
-//! "module-m582c" there): x along the module (0 = thumb screw, 702 = WBS badge), y across it. Inferred.
+//! The M462 front panel: the module's face as the XTM draws it (face.json, written by the XTM's
+//! tools/plugin-faces.mjs from Filters.WBSps.ca/web/M462.ts), its keys and knobs on this plugin's parameters.
 
-use crate::plugin::Params462;
+use crate::plugin::{Params462};
 use nih_plug::prelude::*;
-use std::sync::Arc;
-use wbs_panel::egui::{self, Frame, Stroke};
+use std::sync::{Arc, LazyLock};
+use wbs_panel::egui::{self, Frame};
 use wbs_panel::nih_plug_egui::{create_egui_editor, EguiState};
-use wbs_panel::{ink, Button, Cap, Face, Led, Size};
+use wbs_panel::{Bind, Rack, Wiring};
 
-const LEN: f32 = 702.0;
+static RACK: LazyLock<Rack> = LazyLock::new(|| Rack::new(include_str!("../face.json")));
 
 pub fn default_state() -> Arc<EguiState> {
-    EguiState::from_size(214, 893)
+    let (w, h) = RACK.size(1.5);
+    EguiState::from_size(w, h)
+}
+
+struct Wired<'a> {
+    p: &'a Params462,
+}
+
+impl Wiring for Wired<'_> {
+    fn bind(&self, key: &str) -> Option<Bind> {
+        let p = self.p;
+        Some(match key {
+            "eq_in" => Bind::param(&p.eq_in),
+            "lf_bell" => Bind::param(&p.lf_bell),
+            "mf_q_high" => Bind::param(&p.mf_q_high),
+            "hf_bell" => Bind::param(&p.hf_bell),
+            "lf_hz" => Bind::param(&p.lf_hz),
+            "mf_hz" => Bind::param(&p.mf_hz),
+            "hf_hz" => Bind::param(&p.hf_hz),
+            "lf_gain_db" => Bind::param(&p.lf_gain),
+            "mf_gain_db" => Bind::param(&p.mf_gain),
+            "hf_gain_db" => Bind::param(&p.hf_gain),
+            _ => return None,
+        })
+    }
+
+    fn meter(&self, name: &str) -> f32 {
+        let _ = name;
+        0.0
+    }
 }
 
 pub fn create(params: Arc<Params462>) -> Option<Box<dyn Editor>> {
-    create_egui_editor(params.editor_state.clone(), (), |_, _| {}, move |ctx, setter, _| {
-        egui::CentralPanel::default().frame(Frame::NONE.fill(ink::RACK)).show(ctx, |ui| {
-            let f = Face::fit(ui.max_rect().shrink(8.0), LEN);
-            f.panel(ui.painter(), "M462");
-            draw(ui, &f, setter, &params);
+    create_egui_editor(params.editor_state.clone(), (), |ctx, _| wbs_panel::setup(ctx), move |ctx, setter, _| {
+        egui::CentralPanel::default().frame(Frame::NONE).show(ctx, |ui| {
+            RACK.show(ui, setter, &Wired { p: &params });
         });
+        ctx.request_repaint_after(std::time::Duration::from_millis(33));
     })
 }
 
-const GAIN: [(f32, &str); 7] = [(0.0, "15"), (0.1667, "10"), (0.333, "5"), (0.5, "0"), (0.667, "5"), (0.833, "10"), (1.0, "15")];
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-fn draw(ui: &mut egui::Ui, f: &Face, s: &ParamSetter, p: &Params462) {
-    // The engraved leader lines from each band's gain to its frequency knob
-    let st = Stroke::new(f.s(1.3), ink::TICK);
-    let line = |pts: &[(f32, f32)]| {
-        for w in pts.windows(2) {
-            ui.painter().line_segment([f.p(w[0].0, w[0].1), f.p(w[1].0, w[1].1)], st);
+    /// Every knob and key of the face turns one of this plugin's parameters.
+    #[test]
+    fn the_face_is_wired() {
+        let p = Params462::default();
+        let w = Wired { p: &p };
+        for k in RACK.faces[0].keys() {
+            assert!(w.bind(k).is_some(), "{k} has no parameter");
         }
-    };
-    line(&[(90.0, 62.0), (90.0, 105.0)]);
-    line(&[(175.0, 112.0), (238.0, 112.0), (238.0, 65.0)]);
-    line(&[(365.0, 112.0), (424.0, 112.0), (424.0, 65.0)]);
-    line(&[(555.0, 112.0), (616.0, 112.0), (616.0, 65.0)]);
-
-    f.text(ui.painter(), 117.0, 45.0, "EQ", 12.0, ink::LABEL);
-    f.push(ui, s, &p.eq_in, 90.0, 45.0, Size::Large, Button::Red);
-    f.led(ui.painter(), 90.0, 116.0, Led::Red, p.eq_in.value());
-
-    f.text(ui.painter(), 165.0, 45.0, "BELL", 8.5, ink::SUB);
-    f.push(ui, s, &p.lf_bell, 143.0, 45.0, Size::Small, Button::White);
-    f.knob(ui, s, &p.lf_gain, 143.0, 112.0, Size::Large, Cap::Green, &GAIN, 11);
-    f.text(ui.painter(), 200.0, 135.0, "LF", 13.0, ink::LABEL);
-    f.knob(ui, s, &p.lf_hz, 238.0, 45.0, Size::Small, Cap::Green, &[(p.lf_hz.preview_normalized(25.0), "25"), (p.lf_hz.preview_normalized(40.0), "40"), (p.lf_hz.preview_normalized(140.0), "140"), (p.lf_hz.preview_normalized(200.0), "200"), (p.lf_hz.preview_normalized(400.0), "400")], 6);
-
-    f.text(ui.painter(), 315.0, 19.0, "H", 11.0, ink::SUB);
-    f.text(ui.painter(), 315.0, 72.0, "L", 11.0, ink::SUB);
-    f.text(ui.painter(), 352.0, 45.0, "Q", 12.0, ink::LABEL);
-    f.push(ui, s, &p.mf_q_high, 332.0, 45.0, Size::Small, Button::White);
-    f.knob(ui, s, &p.mf_gain, 332.0, 112.0, Size::Large, Cap::Yellow, &GAIN, 11);
-    f.text(ui.painter(), 388.0, 135.0, "MF", 13.0, ink::LABEL);
-    f.knob(ui, s, &p.mf_hz, 424.0, 45.0, Size::Small, Cap::Yellow, &[(p.mf_hz.preview_normalized(400.0), ".4"), (p.mf_hz.preview_normalized(1200.0), "1.2"), (p.mf_hz.preview_normalized(3000.0), "3"), (p.mf_hz.preview_normalized(5400.0), "5.4")], 8);
-
-    f.text(ui.painter(), 542.0, 45.0, "BELL", 8.5, ink::SUB);
-    f.push(ui, s, &p.hf_bell, 520.0, 45.0, Size::Small, Button::White);
-    f.knob(ui, s, &p.hf_gain, 520.0, 112.0, Size::Large, Cap::Red, &GAIN, 11);
-    f.text(ui.painter(), 580.0, 135.0, "HF", 13.0, ink::LABEL);
-    f.knob(ui, s, &p.hf_hz, 616.0, 45.0, Size::Small, Cap::Red, &[(p.hf_hz.preview_normalized(1600.0), "1.6"), (p.hf_hz.preview_normalized(4000.0), "4"), (p.hf_hz.preview_normalized(10000.0), "10"), (p.hf_hz.preview_normalized(24000.0), "24")], 8);
+    }
 }
