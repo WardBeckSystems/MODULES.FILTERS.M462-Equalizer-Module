@@ -55,7 +55,7 @@ Thanks again for viewing our listing.
 
 All the best !
 
-![M462 - Equalizer Module - 34233702 - 01.jpg](<M462 - Equalizer Module - 34233702 - 01.jpg>)
-![M462 - Equalizer Module - 34233702 - 02.jpg](<M462 - Equalizer Module - 34233702 - 02.jpg>)
-![M462 - Equalizer Module - 34233702 - 03.jpg](<M462 - Equalizer Module - 34233702 - 03.jpg>)
-![M462 - Equalizer Module - 34233702 - 04.jpg](<M462 - Equalizer Module - 34233702 - 04.jpg>)
+![M462 - Equalizer Module - 34233702 - 01.jpg](<34233702 - 01.jpg>)
+![M462 - Equalizer Module - 34233702 - 02.jpg](<34233702 - 02.jpg>)
+![M462 - Equalizer Module - 34233702 - 03.jpg](<34233702 - 03.jpg>)
+![M462 - Equalizer Module - 34233702 - 04.jpg](<34233702 - 04.jpg>)

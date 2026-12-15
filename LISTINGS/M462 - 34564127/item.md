@@ -97,6 +97,6 @@ Again, they are being offered “AS IS” “WHERE IS”. They are “UNTESTED�
 
 We thank you for your interest !
 
-![M462 - Equalizer Module - 34564127 - 01.jpg](<M462 - Equalizer Module - 34564127 - 01.jpg>)
-![M462 - Equalizer Module - 34564127 - 02.jpg](<M462 - Equalizer Module - 34564127 - 02.jpg>)
-![M462 - Equalizer Module - 34564127 - 03.jpg](<M462 - Equalizer Module - 34564127 - 03.jpg>)
+![M462 - Equalizer Module - 34564127 - 01.jpg](<34564127 - 01.jpg>)
+![M462 - Equalizer Module - 34564127 - 02.jpg](<34564127 - 02.jpg>)
+![M462 - Equalizer Module - 34564127 - 03.jpg](<34564127 - 03.jpg>)

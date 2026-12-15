@@ -20,13 +20,13 @@ Previous owner said it was functional when decommissioned but I have no way to t
 
 Will include digital copy of service manual.
 
-![M462 - Equalizer Module - 80035088 - 01.jpg](<M462 - Equalizer Module - 80035088 - 01.jpg>)
-![M462 - Equalizer Module - 80035088 - 02.jpg](<M462 - Equalizer Module - 80035088 - 02.jpg>)
-![M462 - Equalizer Module - 80035088 - 03.jpg](<M462 - Equalizer Module - 80035088 - 03.jpg>)
-![M462 - Equalizer Module - 80035088 - 04.jpg](<M462 - Equalizer Module - 80035088 - 04.jpg>)
-![M462 - Equalizer Module - 80035088 - 05.jpg](<M462 - Equalizer Module - 80035088 - 05.jpg>)
-![M462 - Equalizer Module - 80035088 - 06.jpg](<M462 - Equalizer Module - 80035088 - 06.jpg>)
-![M462 - Equalizer Module - 80035088 - 07.jpg](<M462 - Equalizer Module - 80035088 - 07.jpg>)
-![M462 - Equalizer Module - 80035088 - 08.jpg](<M462 - Equalizer Module - 80035088 - 08.jpg>)
-![M462 - Equalizer Module - 80035088 - 09.jpg](<M462 - Equalizer Module - 80035088 - 09.jpg>)
-![M462 - Equalizer Module - 80035088 - 10.jpg](<M462 - Equalizer Module - 80035088 - 10.jpg>)
+![M462 - Equalizer Module - 80035088 - 01.jpg](<80035088 - 01.jpg>)
+![M462 - Equalizer Module - 80035088 - 02.jpg](<80035088 - 02.jpg>)
+![M462 - Equalizer Module - 80035088 - 03.jpg](<80035088 - 03.jpg>)
+![M462 - Equalizer Module - 80035088 - 04.jpg](<80035088 - 04.jpg>)
+![M462 - Equalizer Module - 80035088 - 05.jpg](<80035088 - 05.jpg>)
+![M462 - Equalizer Module - 80035088 - 06.jpg](<80035088 - 06.jpg>)
+![M462 - Equalizer Module - 80035088 - 07.jpg](<80035088 - 07.jpg>)
+![M462 - Equalizer Module - 80035088 - 08.jpg](<80035088 - 08.jpg>)
+![M462 - Equalizer Module - 80035088 - 09.jpg](<80035088 - 09.jpg>)
+![M462 - Equalizer Module - 80035088 - 10.jpg](<80035088 - 10.jpg>)
