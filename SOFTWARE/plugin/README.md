@@ -20,6 +20,13 @@ cargo run --release --features standalone --bin wbs-m462-standalone
 cargo test --no-default-features
 ```
 
+## Check-in with the Audio Tap
+
+While an instance is loaded in a DAW (Digital Audio Workstation), it tells a Ward-Beck Audio Tap on the same computer
+that it is there: every 30 seconds it sends its model, name, format (VST3, CLAP or standalone), version and the name of
+the host program to `http://127.0.0.1:8467/api/daw`. The XTM's M5212 DOWNLOADS module then lists it. Nothing leaves the
+computer, no audio is sent, and with no Tap running nothing happens.
+
 **Sources.** *Inferred*: the M462's panel and ranges are not in the archive. Panel, ranges and switches follow
 the concept rendering (`Ward-Beck-Plugin-Core/art/concept-rack-gemini.svg`, drawn there as "M582C").
 
